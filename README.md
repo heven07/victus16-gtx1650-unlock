@@ -26,23 +26,26 @@ patcher checks the hash), so for another card you make your own edits with the f
 | Idle | - | P8, 300 MHz core, about 6 W |
 | 3DMark Time Spy | - | **4,687 overall, 4,461 graphics, 6,584 CPU** ([result](https://www.3dmark.com/3dm/169459525)) |
 
-**Unigine Heaven 4.0** (1280x720, 8x MSAA, High, windowed, same PC):
+**Unigine Heaven 4.0**, 1280x720 windowed, High, tessellation normal, no anti-aliasing, same PC. Each step adds one change:
 
 | Step | Score | FPS avg / min / max | Result |
 |---|---|---|---|
-| Bare stock: stock VBIOS, 14 SM, 50 W, 1785 MHz cap, memory +0 | **3550** | 140.9 / 9.3 / 337.1 | [image](images/heaven-1-stock-14sm.png) |
-| + SM unlock: 16 SM, otherwise stock | **3785** (+6.6%) | 150.3 / 31.9 / 346.4 | [image](images/heaven-2-16sm.png) |
-| + power raised to 60 W (patched ROM) | **4011** (+13.0%) | 159.2 / 31.5 / 359.1 | [image](images/heaven-3-16sm-60w.png) |
+| Bare stock: stock VBIOS, 14 SM, 50 W, 1785 MHz cap | **3550** | 140.9 / 9.3 / 337.1 | [image](images/heaven-1-stock-14sm.png) |
+| + SM unlock (16 SM) | **3785** (+6.6%) | 150.3 / 31.9 / 346.4 | [image](images/heaven-2-16sm.png) |
+| + power 60 W | **4011** (+13.0%) | 159.2 / 31.5 / 359.1 | [image](images/heaven-3-16sm-60w.png) |
+| + 70 W, clock cap removed | **4273** (+20.4%) | 169.6 / 37.5 / 385.3 | [image](images/heaven-4-16sm-70w.png) |
+| + 75 W, undervolt curve | **4294** (+21.0%) | 170.5 / 35.7 / 386.5 | [image](images/heaven-5-16sm-75w-uv.png) |
 
-A later series used the same settings with a monitoring overlay and a scripted run, which scores about 20% lower across
-the board, so it is listed separately:
+The last two rows were measured on an earlier ROM build (same power and clock-cap edits, plus a fixed +150 MHz shift in
+the V/F base that the published patch does not have), with memory at stock. Curve A and memory +900 have not been run
+in this no-AA configuration.
 
-| Step | Score | Avg core clock | Result |
+The scripted tuning runs used **8x MSAA**, which is heavier, so the numbers are lower:
+
+| Step (8x MSAA) | Score | Avg core clock | Result |
 |---|---|---|---|
-| 14 SM, 74 W ROM with +150 MHz shift, stock curve, memory +0 | 2846 | 2024 MHz | [image](images/heaven-4-14sm-poweredrom.png) |
-| 16 SM, this repo's ROM (75 W), factory curve, memory **+900** | **3035** (+6.6%) | 1857 MHz | [image](images/heaven-5-16sm-75w-mem900.png) |
-
-The final setup (curve A, 150% limit) has not been run through Heaven. Time Spy below is the only full-stack result.
+| 14 SM, 74 W ROM, stock curve, memory +0 | 2846 | 2024 MHz | [image](images/heaven-msaa-1-14sm.png) |
+| 16 SM, this repo's ROM (75 W), factory curve, memory **+900** | **3035** (+6.6%) | 1857 MHz | [image](images/heaven-msaa-2-16sm-mem900.png) |
 **Time Spy details:** GPU clock 2,025 MHz max, 1,934 MHz average (default 1,380), memory 1,725 MHz (+900), GPU
 average 59 C, driver 32.0.16.1742. 3DMark flags the run **invalid** ("NVIDIA driver settings were modified during the
 benchmark"), which is expected with a VBIOS override plus V/F and memory offsets, so it is not ranked. The highest
