@@ -40,12 +40,19 @@ The last two rows were measured on an earlier ROM build (same power and clock-ca
 the V/F base that the published patch does not have), with memory at stock. Curve A and memory +900 have not been run
 in this no-AA configuration.
 
-The scripted tuning runs used **8x MSAA**, which is heavier, so the numbers are lower:
+**Controlled series, 8x MSAA (Heaven) and FurMark 2.** Heaven 4.0 at 1280x720 windowed, High, 8x AA, tessellation normal.
+FurMark 2 `furmark-gl` at 1080p, 60 s benchmark. One run per row, background apps closed, memory stock (+0), each
+configuration applied from a fresh boot with the V/F curve reset:
 
-| Step (8x MSAA) | Score | Avg core clock | Result |
-|---|---|---|---|
-| 14 SM, 74 W ROM, stock curve, memory +0 | 2846 | 2024 MHz | [image](images/heaven-msaa-1-14sm.png) |
-| 16 SM, this repo's ROM (75 W), factory curve, memory **+900** | **3035** (+6.6%) | 1857 MHz | [image](images/heaven-msaa-2-16sm-mem900.png) |
+| Step | Heaven | FurMark 2 | Avg core clock (Heaven) | Result |
+|---|---|---|---|---|
+| Bare stock: 14 SM, stock VBIOS, 50 W | 2575 | 2562 | 1694 MHz | [image](images/heaven-msaa-1-bare-stock.png) |
+| + SM unlock (16 SM), stock VBIOS | 2716 (+5.5%) | 2556 (-0.2%) | 1655 MHz | [image](images/heaven-msaa-2-16sm-stockrom.png) |
+| + patched VBIOS (75 W, clock cap removed), stock V/F curve | 2946 (+14.4%) | 3200 (+24.9%) | 1895 MHz | [image](images/heaven-msaa-3-75w-stock-curve.png) |
+| + undervolt curve A | **3002 (+16.6%)** | **3307 (+29.1%)** | 1988 MHz | [image](images/heaven-msaa-4-75w-curveA.png) |
+
+With the 50 W stock VBIOS both tests sit at the power limit, so the extra SMs mostly show up as lower clocks in FurMark.
+The patched VBIOS removes that limit.
 **Time Spy details:** GPU clock 2,025 MHz max, 1,934 MHz average (default 1,380), memory 1,725 MHz (+900), GPU
 average 59 C, driver 32.0.16.1742. 3DMark flags the run **invalid** ("NVIDIA driver settings were modified during the
 benchmark"), which is expected with a VBIOS override plus V/F and memory offsets, so it is not ranked. The highest
