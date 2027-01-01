@@ -1,0 +1,18 @@
+# ROMs, firmware and third-party binaries are never committed
+local/
+*.rom
+*.bin
+*.exe
+*.dll
+*.efi
+# keys and certificates
+*.key
+*.pem
+*.pfx
+*.der
+*.cer
+*.crt
+# personal / scratch
+*.png
+pt/
+venv/

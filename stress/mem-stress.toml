@@ -1,0 +1,7 @@
+duration = 30
+kernel_types = ["gemm", "memcpy", "memset"]
+kernel_mixture = { gemm = 0.1, memcpy = 0.5, memset = 0.4 }
+matrix_sizes = [4096, 8192]
+precisions = ["fp32"]
+stream_mode = "single"
+vulkan = false
