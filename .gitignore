@@ -16,3 +16,6 @@ local/
 *.png
 pt/
 venv/
+
+# result crops are allowed
+!images/*.png
