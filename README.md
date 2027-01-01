@@ -1,4 +1,4 @@
-﻿# Unlock and tune a Turing mobile GPU (GTX 1650 Mobile, HP Victus 16)
+# Unlock and tune a Turing mobile GPU (GTX 1650 Mobile, HP Victus 16)
 
 Three changes to a laptop GPU, with scripts and measured numbers:
 
@@ -24,9 +24,24 @@ patcher checks the hash), so for another card you make your own edits with the f
 | Max GPU clock | 1785 MHz | 2010 MHz on the tuned curve (2100 allowed by the ROM) |
 | Memory | 6000 MHz effective | **6900 MHz** (+900) |
 | Idle | - | P8, 300 MHz core, about 6 W |
-| Unigine Heaven 4.0, 720p, 8x MSAA | - | **3035** (factory curve + memory +900: 1857 MHz avg, 74 W, 71 C) |
 | 3DMark Time Spy | - | **4,687 overall, 4,461 graphics, 6,584 CPU** ([result](https://www.3dmark.com/3dm/169459525)) |
 
+**Unigine Heaven 4.0** (720p, 8x MSAA, windowed, same PC, cold start):
+
+| | Before | After |
+|---|---|---|
+| Setup | 14 SM, stock V/F curve, memory +0, power-raised ROM | **16 SM**, factory V/F curve, memory **+900**, this repo's ROM |
+| Score | 2846 | **3035 (+6.6%)** |
+| FPS avg / min / max | 113.0 / 30.2 / 228.7 | 120.5 / 32.0 / 255.8 |
+| Avg core clock | 2024 MHz | 1857 MHz |
+| Power / temp | 73.6 W / 71 C | 74.1 W / 71 C |
+
+Read the baseline with care. It is **not** a stock-ROM laptop: my ROM at that time had a hidden +150 MHz V/F shift and
+the power limit already raised, which is why it averaged 2024 MHz at 74 W. The 16 SM / +900 run scored higher at a
+lower clock. A true stock-ROM run (50 W, 1785 MHz cap) would start lower, so the real gain is larger than +6.6%. I did
+not measure that. The tuned curve A has no Heaven run yet; the after number is the factory curve. The highest Heaven
+score seen while tuning was 3148, on an earlier ROM variant with the +150 shift and memory +1000. It is not reproducible
+with this repo's ROM and is not used.
 **Time Spy details:** GPU clock 2,025 MHz max, 1,934 MHz average (default 1,380), memory 1,725 MHz (+900), GPU
 average 59 C, driver 32.0.16.1742. 3DMark flags the run **invalid** ("NVIDIA driver settings were modified during the
 benchmark"), which is expected with a VBIOS override plus V/F and memory offsets, so it is not ranked. The highest
